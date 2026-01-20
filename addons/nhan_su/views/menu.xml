@@ -29,6 +29,10 @@
             parent="menu_root" 
             sequence="1"
             action="action_lich_su_cong_tac"
-        />
-    </data>
+        />         <menuitem name="Giao việc" 
+            id="menu_giao_viec" 
+            parent="menu_root" 
+            sequence="2"
+            action="giao_viec_action"
+        />    </data>
 </odoo>

@@ -3,3 +3,5 @@ access_nhan_vien,nhan_vien.nhan_vien,model_nhan_vien,base.group_user,1,1,1,1
 access_phong_ban,phong_ban.phong_ban,model_phong_ban,base.group_user,1,1,1,1
 access_chuc_vu,chuc_vu.chuc_vu,model_chuc_vu,base.group_user,1,1,1,1
 access_lich_su_cong_tac,lich_su_cong_tac.lich_su_cong_tac,model_lich_su_cong_tac,base.group_user,1,1,1,1
+access_giao_viec,giao_viec.giao_viec,model_giao_viec,base.group_user,1,1,1,1
+access_giao_viec_lich_su,giao_viec.lich_su,model_giao_viec_lich_su,base.group_user,1,0,0,0

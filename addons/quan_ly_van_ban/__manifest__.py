@@ -20,7 +20,7 @@
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base','nhan_su'],
+    'depends': ['base', 'nhan_su'],
 
     # always loaded
     'data': [

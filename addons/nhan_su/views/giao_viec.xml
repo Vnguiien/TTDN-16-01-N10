@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Danh sách công việc được giao (Tree View) -->
+        <record id="giao_viec_tree_view" model="ir.ui.view">
+            <field name="name">giao_viec.tree</field>
+            <field name="model">giao_viec</field>
+            <field name="arch" type="xml">
+                <tree string="Danh sách công việc được giao" decoration-danger="trang_thai == 'qua_han'" decoration-success="trang_thai == 'hoan_thanh'">
+                    <field name="tieu_de"/>
+                    <field name="nhan_vien_giao_id"/>
+                    <field name="nhan_vien_nhan_id"/>
+                    <field name="han_xu_ly"/>
+                    <field name="tinh_trang"/>
+                    <field name="trang_thai"/>
+                    <field name="do_uu_tien"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Form View - Công việc được giao -->
+        <record id="giao_viec_form_view" model="ir.ui.view">
+            <field name="name">giao_viec.form</field>
+            <field name="model">giao_viec</field>
+            <field name="arch" type="xml">
+                <form string="Công việc được giao">
+                    <header>
+                        <field name="tinh_trang" widget="statusbar" options="{'clickable': True}"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="tieu_de" class="oe_inline"/>
+                            </h1>
+                        </div>
+                        
+                        <!-- Nhóm: Thông tin cơ bản -->
+                        <group string="Thông tin cơ bản">
+                            <field name="mo_ta" widget="html"/>
+                            <field name="yeu_cau" widget="html"/>
+                        </group>
+
+                        <!-- Nhóm: Nhân sự (QLNS) -->
+                        <group string="Thông tin nhân sự (QLNS)">
+                            <group>
+                                <field name="nhan_vien_giao_id" required="1"/>
+                                <field name="phong_ban_id"/>
+                            </group>
+                            <group>
+                                <field name="nhan_vien_nhan_id" required="1"/>
+                                <field name="chuc_vu_id"/>
+                            </group>
+                        </group>
+
+                        <!-- Nhóm: Thời gian -->
+                        <group string="Thông tin thời gian">
+                            <group>
+                                <field name="ngay_tao" readonly="1"/>
+                                <field name="ngay_bat_dau" required="1"/>
+                                <field name="so_ngay_thuc_hien" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="han_xu_ly" required="1"/>
+                                <field name="ngay_hoan_thanh"/>
+                                <field name="con_lai_ngay" readonly="1"/>
+                            </group>
+                        </group>
+
+                        <!-- Nhóm: Trạng thái -->
+                        <group string="Trạng thái và ưu tiên">
+                            <group>
+                                <field name="trang_thai" readonly="1"/>
+                                <field name="do_uu_tien"/>
+                            </group>
+                        </group>
+
+                        <!-- Nhóm: Văn bản liên quan (QLVB) -->
+                        <group string="Văn bản đến liên quan (QLVB)" colspan="4">
+                            <field name="van_ban_den_ids" nolabel="1" colspan="4">
+                                <tree editable="bottom">
+                                    <field name="so_hieu"/>
+                                    <field name="tieu_de"/>
+                                    <field name="ngay_den"/>
+                                    <field name="co_quan_ban_hanh"/>
+                                </tree>
+                            </field>
+                        </group>
+
+                        <group string="Văn bản đi liên quan (QLVB)" colspan="4">
+                            <field name="van_ban_di_ids" nolabel="1" colspan="4">
+                                <tree editable="bottom">
+                                    <field name="so_hieu"/>
+                                    <field name="tieu_de"/>
+                                    <field name="ngay_di"/>
+                                </tree>
+                            </field>
+                        </group>
+
+                        <group string="Hồ sơ liên quan (QLVB)" colspan="4">
+                            <field name="ho_so_ids" nolabel="1" colspan="4">
+                                <tree editable="bottom">
+                                    <field name="ten_ho_so"/>
+                                </tree>
+                            </field>
+                        </group>
+
+                        <!-- Nhóm: Đánh giá -->
+                        <group string="Đánh giá và ghi chú">
+                            <group>
+                                <field name="diem_so"/>
+                            </group>
+                            <group>
+                                <field name="danh_gia" widget="html"/>
+                            </group>
+                        </group>
+
+                        <group string="Ghi chú" colspan="4">
+                            <field name="ghi_chu" nolabel="1" colspan="4"/>
+                        </group>
+
+                        <!-- Lịch sử -->
+                        <group string="Lịch sử thay đổi" colspan="4">
+                            <field name="lich_su_ids" nolabel="1" colspan="4" readonly="1">
+                                <tree>
+                                    <field name="ngay_tao"/>
+                                    <field name="hanh_dong"/>
+                                    <field name="mo_ta"/>
+                                    <field name="nguoi_tao"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="giao_viec_search_view" model="ir.ui.view">
+            <field name="name">giao_viec.search</field>
+            <field name="model">giao_viec</field>
+            <field name="arch" type="xml">
+                <search string="Tìm kiếm công việc được giao">
+                    <field name="tieu_de" string="Tiêu đề"/>
+                    <field name="nhan_vien_giao_id"/>
+                    <field name="nhan_vien_nhan_id"/>
+                    <field name="phong_ban_id"/>
+                    <filter name="filter_chua_bat_dau" string="Chưa bắt đầu" domain="[('tinh_trang', '=', 'chua_bat_dau')]"/>
+                    <filter name="filter_dang_xu_ly" string="Đang xử lý" domain="[('tinh_trang', '=', 'dang_xu_ly')]"/>
+                    <filter name="filter_hoan_thanh" string="Hoàn thành" domain="[('tinh_trang', '=', 'hoan_thanh')]"/>
+                    <filter name="filter_qua_han" string="Quá hạn" domain="[('trang_thai', '=', 'qua_han')]"/>
+                    <filter name="filter_dung_han" string="Đúng hạn" domain="[('trang_thai', '=', 'dung_han')]"/>
+                    <separator/>
+                    <filter name="filter_cao" string="Ưu tiên cao" domain="[('do_uu_tien', 'in', ['cao', 'rat_cao'])]"/>
+                    <group expand="0" string="Nhóm theo">
+                        <filter name="group_by_nhan_vien_giao" string="Người giao việc" context="{'group_by': 'nhan_vien_giao_id'}"/>
+                        <filter name="group_by_nhan_vien_nhan" string="Người nhận việc" context="{'group_by': 'nhan_vien_nhan_id'}"/>
+                        <filter name="group_by_trang_thai" string="Trạng thái" context="{'group_by': 'trang_thai'}"/>
+                        <filter name="group_by_phong_ban" string="Phòng ban" context="{'group_by': 'phong_ban_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="giao_viec_action" model="ir.actions.act_window">
+            <field name="name">Giao việc</field>
+            <field name="res_model">giao_viec</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="giao_viec_search_view"/>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Nhấn vào "Tạo mới" để giao một công việc mới.
+                </p>
+                <p>
+                    Quản lý công việc được giao đến nhân viên. Theo dõi tiến độ, hạn thực hiện,
+                    và các văn bản liên quan từ hệ thống quản lý văn bản.
+                </p>
+            </field>
+        </record>
+
+        <!-- Action for History Model -->
+        <record id="giao_viec_lich_su_action" model="ir.actions.act_window">
+            <field name="name">Lịch sử công việc</field>
+            <field name="res_model">giao_viec.lich_su</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>
